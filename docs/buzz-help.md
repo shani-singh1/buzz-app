@@ -7,14 +7,15 @@ and use only the options the app actually shows; don't invent a sequence.
 
 ## Software updates
 
-On desktop, open **Settings → Software updates** to check for a new version.
+On desktop, open **Settings → Software updates** to check for a release.
 Some distributors offer **Update channel** there. Buzz saves that choice on
-this device. Changing channel does not install or restart Buzz. It clears any
-update ready from the old channel. Check again, or wait for the next automatic
-check. Buzz keeps your current version until a newer one is available on the
-selected channel, including when you leave a beta channel. You cannot change
-channel during download or installation. Builds with one fixed feed have no
-channel choice.
+this device and clears any update ready from the previous channel. Select
+**Check for updates** to find the selected channel's current release. Buzz
+offers **Install older version** when it can confirm that an older release will
+keep your Attention history. Otherwise, Buzz shows the version and offers
+**Check again**. Choose an install action to install and restart. Automatic
+checks offer only newer releases. The channel picker is unavailable during
+download or installation. Builds with one fixed feed have no channel choice.
 
 ## What Buzz is
 
@@ -86,12 +87,14 @@ if that desktop app is up and running.
   folds it. The latest one from your own agent in a channel or thread opens in
   full. To keep it collapsed like the others, set **Settings → Appearance →
   Your agent’s latest message** to **Collapsed**.
-- **Left Sidebar**: a stack of cards. The **Plugins** card lists **Messages**,
-  **Agents**, **Activity**, **Groups** and any pages plugins add. Then come **Solo**,
+- **Left Sidebar**: a stack of cards. The **Plugins** card includes your pinned
+  plugin pages, such as **Agents**, **Groups** and **Workflows**. Open **All
+  plugins** to find other pages, pin or unpin a plugin, or reorder your pins.
+  Then come **Solo**,
   **Favorites**, your workspaces (which organize groups of channels/chats/dms),
   **Team** and **Direct messages**, with "new" buttons for creating more of the
-  same. Drag a card to move it, or its bottom edge to choose how many rows it
-  shows.
+  same. Cards that plugins add start at the bottom. Drag any card to move it,
+  or its bottom edge to choose how many rows it shows.
 - **Search**: the top bar (⌘K or ⌘T; Ctrl elsewhere). ⌘F searches the current
   conversation. ⌘/ lists shortcuts. In results, **People** lists each person
   once: choosing them opens your DM, or a new message to them. People you
@@ -105,7 +108,7 @@ if that desktop app is up and running.
 - **Settings** (⌘,, or **Buzz → Settings…** in the Mac app; Ctrl+, elsewhere)
   groups:
   - **Community**: **Profile**, **Local settings** (community address,
-    repositories folder, cache, **New Solo chats** lifetime), **Groups**,
+    repositories folder, cache, **New Solo chats** lifetime),
     **Mobile app** (or **Pair mobile**) and **Leave or remove**.
   - **Community admin**: **Membership** for owners and admins.
   - **Buzz**: **Identity**, **Security** (desktop only), **Appearance**,
@@ -239,6 +242,9 @@ if that desktop app is up and running.
   optionally instructions. A remote harness such as Builderlab needs no setup
   on this computer. Local harnesses need their sign-in or API key in
   **Settings → Agent setup → Harness defaults**.
+- **Claude Code** runs from Buzz's own copy, which Buzz downloads, checks and
+  updates on macOS, Windows and Linux. Windows needs nothing installed beyond
+  Buzz: no Git for Windows or bash.
 - **An agent's page** has its identity and instructions, settings, **Memory**,
   **Activity** (its past sessions) and plugin tabs such as **Attention**.
   Local Claude and Codex transcripts can open on recent activity. Choose
@@ -512,11 +518,12 @@ each process starts its own copies of the MCP servers in your Claude Code
 setup. A conversation's process stops after 15 minutes idle. To lower the
 cost, remove MCP servers your agents don't need.
 
-### An agent can't find a command (macOS)
+### An agent can't find a command
 
-Agents get your login shell's PATH. To pass more variables, export
+On macOS and Linux, agents get your login shell's PATH. To pass more variables, export
 `BUZZ_LOGIN_SHELL_ADDITIONAL_EXPORTS` (comma-separated names) in your shell
-profile, then quit and reopen Buzz.
+profile, then quit and reopen Buzz. On Windows, agents get the PATH Buzz
+started with, plus `%USERPROFILE%\.local\bin`.
 
 ## Limits
 

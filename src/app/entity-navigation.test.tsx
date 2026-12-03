@@ -1146,11 +1146,12 @@ it("lists active primary pages in the app dock", async () => {
   // whose own Groups page stays.
   for (const id of ["buzz.inbox", "buzz.bestie", "buzz.repos"])
     await act(() => current.plugins.change("disable", id));
+  // Groups stays pinned, beside the All plugins row.
   expect(
     within(pagesNav())
       .getAllByRole("button")
-      .map((row) => row.textContent),
-  ).toEqual(["Groups"]);
+      .map((button) => button.textContent),
+  ).toEqual(["Groups", "All plugins"]);
   expect(screen.queryByRole("tab")).not.toBeInTheDocument();
   expect(
     screen.getByRole("complementary", { name: "Sidebar" }),
