@@ -1350,17 +1350,13 @@ it("re-reads held profiles and the roster on reconnect only when their replay wa
     alice = keypair();
   const wire = scriptedTransport(viewer.pubkey, relay.pubkey);
   let live!: LiveCallbacks;
-  const owner = createRelaySession(
-    {
-      ...wire.transport,
-      subscribe(callbacks) {
-        live = callbacks;
-        return { update() {}, retry() {}, dispose() {} };
-      },
+  const owner = createRelaySession({
+    ...wire.transport,
+    subscribe(callbacks) {
+      live = callbacks;
+      return { update() {}, retry() {}, dispose() {} };
     },
-    // A reconnect's reads start at once, not after their fleet spread.
-    { random: () => 0 },
-  );
+  });
   let profile = signed(alice, {
     kind: 0,
     content: '{"name":"Alice"}',
@@ -1546,8 +1542,6 @@ it("skips the reads a continuous global replay covers, and keeps them after a cu
       },
     },
     {
-      // A reconnect's reads start at once, not after their fleet spread.
-      random: () => 0,
       readStateStorage: {
         capture: async () => structuredClone(journal),
         async update(change) {
